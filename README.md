@@ -2,41 +2,50 @@
 
 # 💍 hoopa-rings
 
-> O Hoopa abre anéis e puxa coisas de lugares distantes. Este projeto faz o mesmo com dados de Pokémon.
+> O Hoopa abre anéis para outros lugares. Aqui, cada anel é um serviço que fica sob vigia.
 
-Um projeto de **aprendizado em público**: puxar dados da [PokeAPI](https://pokeapi.co/), guardar em **SQLite**, servir por uma API em **Node.js**, empacotar em **Docker** e operar tudo com scripts **Bash** e **Python**.
+**Um monitor de serviços** simples e auto-hospedado: ele testa suas URLs de tempo em tempo, guarda o histórico e mostra se o serviço está no ar, lento ou fora.
 
-Não é um produto. É um treino de sintaxe e de boas práticas, feito aos poucos e com commits frequentes.
+## 🎯 O problema
+
+Você sobe um site, uma API ou um servidor em casa. Se ele cair de madrugada, você só descobre quando alguém reclama. O `hoopa-rings` responde três perguntas:
+
+- Meu serviço está no ar **agora**?
+- Como ele se comportou nas últimas 24 horas (uptime e latência)?
+- Quando ele cair, como eu fico sabendo **na hora**?
+
+Este é também um projeto de **aprendizado em público**: feito aos poucos, com issues pequenas e commits frequentes, para treinar a stack e as boas práticas.
 
 ## 🔮 Os 4 anéis
 
 | Anel | Tema | Stack | Status |
 |---|---|---|---|
 | 💍 1 | Fundação: ambiente e banco | Bash, SQLite | 🟡 em andamento |
-| 💍 2 | Ingestão: puxar e salvar os dados | Python, SQLite | ⚪ a fazer |
-| 💍 3 | API: servir os dados | Node.js | ⚪ a fazer |
-| 💍 4 | Entrega: containers, CLI e CI | Docker, Bash, GitHub Actions | ⚪ a fazer |
+| 💍 2 | Checker: vigiar os serviços | Python, SQLite | ⚪ a fazer |
+| 💍 3 | API: consultar status e histórico | Node.js | ⚪ a fazer |
+| 💍 4 | Entrega: containers, CLI, CI e alertas | Docker, Bash, GitHub Actions | ⚪ a fazer |
 
 Cada anel é um **milestone** com issues pequenas. Acompanhe em [Issues](../../issues) e [Milestones](../../milestones).
 
-## 🗺️ Como funciona (visão geral)
+## 🗺️ Como funciona
 
 ```
-PokeAPI ──(ingest/ Python)──> SQLite ──(api/ Node.js)──> HTTP ──(cli/ Bash)──> você
-                                 ▲
-                      (db/ schema + scripts/)
+ serviços na internet
+        ▲
+        │ HTTP a cada N segundos
+   checker/ (Python) ──grava──> SQLite <──lê── api/ (Node.js) <── cli/ (Bash) e painéis
 ```
 
-Detalhes e contratos em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Detalhes e decisões em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## 🧰 Stack
 
-Node.js · Python · Bash · SQLite · Docker · GitHub Actions
+Python · Node.js · SQLite · Bash · Docker · GitHub Actions
 
 ## 🤝 Como o projeto é tocado
 
-Trabalho por issues, uma branch por issue e um PR por issue. Veja o [CONTRIBUTING.md](CONTRIBUTING.md).
+Uma issue por vez, uma branch por issue, um PR por issue. Veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 📄 Licença
 
-MIT. Os dados de Pokémon pertencem aos respectivos donos e vêm da PokeAPI.
+MIT.
