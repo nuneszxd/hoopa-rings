@@ -1,0 +1,18 @@
+# dependências e ambientes
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# dados gerados
+*.db
+*.sqlite
+data/
+.cache/
+
+# segredos
+.env
+
+# contexto local (não vai pro GitHub)
+CLAUDE.md
+.local/
