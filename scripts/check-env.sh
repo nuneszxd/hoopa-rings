@@ -42,3 +42,24 @@ if sqlite3 -v &> /dev/null; then
 else
     echo "Ambiente não possui sqlite3"
 fi
+
+DEPENDENCIAS=("git" "docker" "node" "sqlite3" "python")
+
+for ferramenta in "${DEPENDENCIAS[@]}"; do
+    if command -v "$ferramenta" &> /dev/null; then
+        echo "[OK] $ferramenta ecntrado"
+        "$ferramenta" --version
+
+    else
+        echo "[ERRO] $ferramenta não encotrado!"
+        ERRO=1
+    fi
+done
+
+if [ "$ERRO" -ne 0 ]; then
+    echo "Algumas dependencias estão faltando"
+    exit 1
+fi
+
+echo "Todas as dependencias estão disponives"
+exit 0
