@@ -21,3 +21,6 @@ CREATE TABLE IF NOT EXISTS checagens (
     FOREIGN KEY (servico_id) REFERENCES servicos(id)
         ON DELETE CASCADE
 );
+
+CREATE INDEX IF NOT EXISTS idx_checagens_servico_verificado_em
+ON checagens (servico_id, verificado_em DESC);
